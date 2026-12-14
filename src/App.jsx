@@ -1,39 +1,57 @@
 
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP);
+import { useCallback, useState } from "react";
+import Scene from "./components/scene/Scene";
+import { Sun, Moon, LoaderCircle } from "lucide-react";
 
 function App() {
-  const container = useRef(null);
+  const [theme, setTheme] = useState("night");
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
-  useGSAP(
-    () => {
-      gsap.from(".welcome-title", {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-      });
-    },
-    { scope: container }
-  );
+  const handleTransitionChange = useCallback((value) => {
+    setIsTransitioning(value);
+  }, []);
+
+  const videoSrc =
+    theme === "day" ? "/videos/bus-day.mp4" : "/videos/bus-night.mp4";
+
+  const toggleTheme = () => {
+    if (isTransitioning) return;
+
+    setTheme((current) => (current === "day" ? "night" : "day"));
+  };
 
   return (
-    <main
-      ref={container}
-      className="min-h-screen bg-black text-white flex flex-col items-center justify-center"
+    <Scene
+      src={videoSrc}
+      onTransitionChange={handleTransitionChange}
     >
-      <h1 className="welcome-title text-4xl font-bold">
-        Interactive Portfolio
-      </h1>
-
-      <p className="mt-4 text-gray-400">
-        Welcome to my interactive world.
-      </p>
-    </main>
+      <button
+        onClick={toggleTheme}
+        disabled={isTransitioning}
+        aria-label={
+          theme === "day" ? "Switch to night mode" : "Switch to day mode"
+        }
+        className={`
+          absolute left-3 top-3 z-30
+          rounded-full border px-3 py-2
+          transition-all duration-300
+          disabled:cursor-not-allowed disabled:opacity-60
+          ${
+            theme === "night"
+              ? "border-black/10 bg-white text-[#29231e] shadow-lg shadow-black/5 hover:bg-white"
+              : "border-white/15 bg-black text-white shadow-lg shadow-black/10 hover:bg-black/60"
+          }
+        `}
+      >
+        {isTransitioning ? (
+          <LoaderCircle size={17} className="animate-spin" />
+        ) : theme === "day" ? (
+          <Moon size={17} />
+        ) : (
+          <Sun size={17} />
+        )}
+      </button>
+    </Scene>
   );
 }
 
