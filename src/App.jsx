@@ -68,7 +68,7 @@ function App() {
         onClick={toggleTheme}
         disabled={isTransitioning}
         className="
-          absolute right-6 top-6 z-50
+          absolute left-6 top-6 z-50
           flex items-center gap-2
           rounded-full border border-white/20
           bg-black/40 px-4 py-2

@@ -1,5 +1,12 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+
 @import "tailwindcss";
+
+@theme {
+  --font-quicksand: "Quicksand", sans-serif;
+}
+
 
 * {
   box-sizing: border-box;
@@ -18,4 +25,38 @@ body {
 
 button {
   font: inherit;
+}
+
+/* Portfolio Scrollbar */
+.portfolio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(249, 115, 22, 0.55) transparent;
+}
+
+.portfolio-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.portfolio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.portfolio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.45);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.portfolio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.8);
+}
+
+/* Firefox - Light Theme */
+.portfolio-scroll.light-scroll {
+  scrollbar-color: rgba(194, 101, 35, 0.5) transparent;
+}
+
+/* Firefox - Dark Theme */
+.portfolio-scroll.dark-scroll {
+  scrollbar-color: rgba(251, 146, 60, 0.5) transparent;
 }

@@ -61,11 +61,8 @@ function getVideoPoint(video, anchor) {
     window.getComputedStyle(video).objectPosition
   );
 
-  const offsetX =
-    (rect.width - renderedWidth) * objectPosition.x;
-
-  const offsetY =
-    (rect.height - renderedHeight) * objectPosition.y;
+  const offsetX = (rect.width - renderedWidth) * objectPosition.x;
+  const offsetY = (rect.height - renderedHeight) * objectPosition.y;
 
   return {
     x: rect.left + offsetX + anchor.x * scale,
@@ -95,10 +92,7 @@ function Scene({
 
       if (!video) return;
 
-      const position = getVideoPoint(
-        video,
-        TOGGLE_ANCHOR
-      );
+      const position = getVideoPoint(video, TOGGLE_ANCHOR);
 
       if (!position) return;
 
@@ -194,6 +188,7 @@ function Scene({
 
       {/* Content Panel */}
       <PortfolioPanel
+        theme={theme}
         activeSection={activeSection}
         onBack={onBack}
         onClose={onClose}
