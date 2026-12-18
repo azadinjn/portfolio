@@ -1,11 +1,16 @@
+
 import { ArrowLeft, X } from "lucide-react";
 
 import AboutSection from "./sections/AboutSection";
 import ContactSection from "./sections/ContactSection";
+import BackpackSection from "./sections/BackpackSection";
 
 const sectionComponents = {
   about: AboutSection,
   contact: ContactSection,
+  projects: BackpackSection,
+  education: BackpackSection,
+  skills: BackpackSection,
 };
 
 function PortfolioPanel({ theme, activeSection, onBack, onClose }) {
@@ -32,47 +37,41 @@ function PortfolioPanel({ theme, activeSection, onBack, onClose }) {
   return (
     <aside
       className={`
-    absolute z-40
-    left-[30%] right-[3%]
-    top-[5%] bottom-[5%]
-    flex flex-col
-    overflow-hidden
-    rounded-sm
-    border
-    shadow-2xl
-    backdrop-blur-2xl
-    transition-colors duration-300
-    ${styles.panel}
+        absolute z-[500]
+        left-[30%] right-[3%]
+        top-[5%] bottom-[5%]
+        flex flex-col overflow-hidden
+        rounded-sm border shadow-2xl
+        backdrop-blur-2xl
+        transition-colors duration-300
+        ${styles.panel}
 
-    max-[640px]:left-1/2
-    max-[640px]:right-auto
-    max-[640px]:top-1/2
-    max-[640px]:bottom-auto
-    max-[640px]:w-[min(90%,380px)]
-    max-[640px]:h-[min(85%,650px)]
-    max-[640px]:-translate-x-1/2
-    max-[640px]:-translate-y-1/2
-    max-[640px]:rounded-xl
-  `}
+        max-[640px]:left-1/2
+        max-[640px]:right-auto
+        max-[640px]:top-1/2
+        max-[640px]:bottom-auto
+        max-[640px]:w-[min(90%,380px)]
+        max-[640px]:h-[min(85%,650px)]
+        max-[640px]:-translate-x-1/2
+        max-[640px]:-translate-y-1/2
+        max-[640px]:rounded-xl
+      `}
     >
-      {/* Header */}
       <header
         className={`
           flex shrink-0 items-center justify-between
-          border-b
-          px-3 py-2.5
-          sm:px-5 sm:py-4
+          border-b px-3 py-2.5 sm:px-5 sm:py-4
           ${styles.header}
         `}
       >
         <button
           type="button"
           onClick={onBack}
-          className={` 
+          className={`
             flex items-center gap-1.5
             rounded-lg px-2 py-1.5
-            text-xs sm:gap-2 sm:px-3 sm:py-2 sm:text-sm
-            transition-colors duration-200
+            text-xs transition-colors duration-200
+            sm:gap-2 sm:px-3 sm:py-2 sm:text-sm
             ${styles.button}
           `}
           aria-label="Back"
@@ -86,8 +85,7 @@ function PortfolioPanel({ theme, activeSection, onBack, onClose }) {
           onClick={onClose}
           className={`
             flex h-8 w-8 items-center justify-center
-            rounded-lg
-            transition-colors duration-200
+            rounded-lg transition-colors duration-200
             ${styles.button}
           `}
           aria-label="Close portfolio panel"
@@ -96,19 +94,18 @@ function PortfolioPanel({ theme, activeSection, onBack, onClose }) {
         </button>
       </header>
 
-      {/* Section Content */}
       <div
         className={`
-    min-h-0 flex-1
-    overflow-y-auto overscroll-contain
-    px-3 py-5
-    sm:px-6 sm:py-7
-    lg:px-9 lg:py-9
-    portfolio-scroll
-    ${theme === "night" ? "dark-scroll" : "light-scroll"}
-  `}
+          min-h-0 flex-1 overflow-y-auto overscroll-contain
+          px-3 py-5 sm:px-6 sm:py-7 lg:px-9 lg:py-9
+          portfolio-scroll
+          ${isNight ? "dark-scroll" : "light-scroll"}
+        `}
       >
-        <ActiveSection theme={theme} />
+        <ActiveSection
+          theme={theme}
+          activeSection={activeSection}
+        />
       </div>
     </aside>
   );

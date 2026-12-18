@@ -1,3 +1,4 @@
+
 import { useCallback, useState } from "react";
 import Scene from "./components/scene/Scene";
 import { Sun, Moon, LoaderCircle } from "lucide-react";
@@ -26,27 +27,24 @@ function App() {
     );
   };
 
-  // Toggle phone visibility
-  const handleTogglePhone = () => {
-    if (activeObject === "phone") {
+  const handleToggleObject = (object) => {
+    if (activeObject === object) {
       setActiveObject(null);
       setActiveSection(null);
     } else {
-      setActiveObject("phone");
+      setActiveObject(object);
+      setActiveSection(null);
     }
   };
 
   const handleSelectSection = (section) => {
-    setActiveObject("phone");
     setActiveSection(section);
   };
 
-  // Back to phone home screen
   const handleBack = () => {
     setActiveSection(null);
   };
 
-  // Close phone and content panel
   const handleClose = () => {
     setActiveSection(null);
     setActiveObject(null);
@@ -59,7 +57,8 @@ function App() {
       onTransitionChange={handleTransitionChange}
       activeObject={activeObject}
       activeSection={activeSection}
-      onTogglePhone={handleTogglePhone}
+      onTogglePhone={() => handleToggleObject("phone")}
+      onToggleBackpack={() => handleToggleObject("backpack")}
       onSelectSection={handleSelectSection}
       onBack={handleBack}
       onClose={handleClose}
@@ -84,7 +83,6 @@ function App() {
         ) : (
           <Sun size={17} />
         )}
-
       </button>
     </Scene>
   );

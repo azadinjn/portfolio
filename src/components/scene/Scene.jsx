@@ -3,19 +3,28 @@ import { useEffect, useState } from "react";
 
 import BusVideo from "./BusVideo";
 import Phone from "../objects/Phone";
+import Backpack from "../objects/Backpack";
+
+import PhoneToggle from "../objects/PhoneToggle";
+import BackpackToggle from "../objects/BackpackToggle";
+
 import PortfolioPanel from "../overlays/PortfolioPanel";
 
 // Original video dimensions
 const VIDEO_WIDTH = 1280;
 const VIDEO_HEIGHT = 720;
 
-// Toggle center in original video coordinates
-const TOGGLE_ANCHOR = {
+// Phone toggle anchor
+const PHONE_ANCHOR = {
   x: 773,
   y: 414,
 };
 
-const TOGGLE_SIZE = 80;
+// Backpack toggle anchor
+const BACKPACK_ANCHOR = {
+  x: 580,
+  y: 440,
+};
 
 function parseObjectPosition(value) {
   const parts = value.trim().split(/\s+/);
@@ -40,7 +49,6 @@ function parseObjectPosition(value) {
   };
 }
 
-// Convert original video coordinates to viewport coordinates
 function getVideoPoint(video, anchor) {
   if (!video) return null;
 
@@ -77,45 +85,48 @@ function Scene({
   activeObject,
   activeSection,
   onTogglePhone,
+  onToggleBackpack,
   onSelectSection,
   onBack,
   onClose,
   children,
 }) {
-  const [togglePosition, setTogglePosition] = useState(null);
+  const [togglePositions, setTogglePositions] = useState({
+    phone: null,
+    backpack: null,
+  });
 
   useEffect(() => {
     const videos = document.querySelectorAll("video");
 
-    const updateTogglePosition = () => {
+    const updateTogglePositions = () => {
       const video = videos[0];
 
       if (!video) return;
 
-      const position = getVideoPoint(video, TOGGLE_ANCHOR);
+      const phone = getVideoPoint(video, PHONE_ANCHOR);
+      const backpack = getVideoPoint(video, BACKPACK_ANCHOR);
 
-      if (!position) return;
-
-      setTogglePosition(position);
+      setTogglePositions({ phone, backpack });
     };
 
-    updateTogglePosition();
+    updateTogglePositions();
 
     videos.forEach((video) => {
-      video.addEventListener("loadedmetadata", updateTogglePosition);
+      video.addEventListener("loadedmetadata", updateTogglePositions);
     });
 
-    window.addEventListener("resize", updateTogglePosition);
+    window.addEventListener("resize", updateTogglePositions);
 
-    const observer = new ResizeObserver(updateTogglePosition);
+    const observer = new ResizeObserver(updateTogglePositions);
     observer.observe(document.body);
 
     return () => {
       videos.forEach((video) => {
-        video.removeEventListener("loadedmetadata", updateTogglePosition);
+        video.removeEventListener("loadedmetadata", updateTogglePositions);
       });
 
-      window.removeEventListener("resize", updateTogglePosition);
+      window.removeEventListener("resize", updateTogglePositions);
       observer.disconnect();
     };
   }, []);
@@ -127,15 +138,13 @@ function Scene({
         onTransitionChange={onTransitionChange}
       />
 
-      {/* Scene Effects */}
       <div
         className="pointer-events-none absolute inset-0 z-10"
         aria-hidden="true"
       />
 
-      {/* Interactive Objects */}
       <div className="absolute inset-0 z-20">
-        {/* Phone */}
+
         {activeObject === "phone" && (
           <Phone
             theme={theme}
@@ -143,50 +152,28 @@ function Scene({
           />
         )}
 
-        {/* Persistent Phone Toggle */}
-        {togglePosition && (
-          <button
-            type="button"
-            onClick={onTogglePhone}
-            aria-label={
-              activeObject === "phone"
-                ? "Hide phone"
-                : "Open phone"
-            }
-            title={
-              activeObject === "phone"
-                ? "Hide phone"
-                : "Open phone"
-            }
-            className="
-              group absolute z-40
-              rounded-full border border-white/30
-              transition-all duration-300
-              hover:scale-110 hover:border-white
-              active:scale-90 cursor-pointer
-            "
-            style={{
-              width: TOGGLE_SIZE,
-              height: TOGGLE_SIZE,
-              left: togglePosition.x - TOGGLE_SIZE / 2,
-              top: togglePosition.y - TOGGLE_SIZE / 2,
-            }}
-          >
-            <span
-              className="
-                pointer-events-none absolute inset-[-5px]
-                rounded-full border border-white
-                opacity-0 transition-opacity duration-300
-                group-hover:opacity-100
-              "
-            />
-          </button>
+        {activeObject === "backpack" && (
+          <Backpack
+            theme={theme}
+            onSelectSection={onSelectSection}
+          />
         )}
+
+        <PhoneToggle
+          position={togglePositions.phone}
+          isActive={activeObject === "phone"}
+          onClick={onTogglePhone}
+        />
+
+        <BackpackToggle
+          position={togglePositions.backpack}
+          isActive={activeObject === "backpack"}
+          onClick={onToggleBackpack}
+        />
 
         {children}
       </div>
 
-      {/* Content Panel */}
       <PortfolioPanel
         theme={theme}
         activeSection={activeSection}
