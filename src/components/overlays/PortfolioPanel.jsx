@@ -13,7 +13,7 @@ const sectionComponents = {
   skills: BackpackSection,
 };
 
-function PortfolioPanel({ theme, activeSection, onBack, onClose }) {
+function PortfolioPanel({ theme, activeSection, activeObject, onBack, onClose }) {
   if (!activeSection) return null;
 
   const ActiveSection = sectionComponents[activeSection];
@@ -36,27 +36,39 @@ function PortfolioPanel({ theme, activeSection, onBack, onClose }) {
 
   return (
     <aside
-      className={`
-        absolute z-[500]
-        left-[30%] right-[3%]
-        top-[5%] bottom-[5%]
-        flex flex-col overflow-hidden
-        rounded-sm border shadow-2xl
-        backdrop-blur-2xl
-        transition-colors duration-300
-        ${styles.panel}
+  className={`
+    absolute z-[500]
+    flex flex-col overflow-hidden
+    rounded-sm border shadow-2xl
+    backdrop-blur-2xl
+    transition-colors duration-300
+    ${styles.panel}
 
-        max-[640px]:left-1/2
-        max-[640px]:right-auto
-        max-[640px]:top-1/2
-        max-[640px]:bottom-auto
-        max-[640px]:w-[min(90%,380px)]
-        max-[640px]:h-[min(85%,650px)]
-        max-[640px]:-translate-x-1/2
-        max-[640px]:-translate-y-1/2
-        max-[640px]:rounded-xl
-      `}
-    >
+    ${
+      activeObject === "backpack"
+        ? `
+          left-1/2 top-1/2
+          -translate-x-1/2 -translate-y-1/2
+          w-[85%] h-[90%]
+        `
+        : `
+          left-[30%] right-[3%]
+          top-[10%] bottom-[10%]
+        `
+    }
+
+    max-[640px]:left-1/2
+    max-[640px]:right-auto
+    max-[640px]:top-1/2
+    max-[640px]:bottom-auto
+    max-[640px]:w-[min(90%,380px)]
+    max-[640px]:h-[min(85%,650px)]
+    max-[640px]:-translate-x-1/2
+    max-[640px]:-translate-y-1/2
+    max-[640px]:rounded-xl
+  `}
+>
+    
       <header
         className={`
           flex shrink-0 items-center justify-between

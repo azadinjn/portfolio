@@ -67,9 +67,9 @@ function App() {
         onClick={toggleTheme}
         disabled={isTransitioning}
         className="
-          absolute left-6 top-6 z-50
-          flex items-center gap-2
-          rounded-full border border-white/20
+          absolute left-5 top-5 z-50
+          flex items-center
+          rounded-sm border border-white/20
           bg-black/40 px-4 py-2
           text-sm text-white backdrop-blur-md
           transition hover:bg-black/60
@@ -77,11 +77,11 @@ function App() {
         "
       >
         {isTransitioning ? (
-          <LoaderCircle size={17} className="animate-spin" />
+          <LoaderCircle size={15} className="animate-spin" />
         ) : theme === "day" ? (
-          <Moon size={17} />
+          <Moon size={15} />
         ) : (
-          <Sun size={17} />
+          <Sun size={15} />
         )}
       </button>
     </Scene>

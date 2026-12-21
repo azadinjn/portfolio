@@ -1,22 +1,76 @@
+import { useLayoutEffect, useRef } from "react";
+import { House } from "lucide-react";
+import gsap from "gsap";
 
 import backpackItems from "../../config/portfolio/backpack";
 
-function Backpack({ theme = "night", onSelectSection }) {
+function Backpack({ theme = "night", onSelectSection, onClose }) {
   const isNight = theme === "night";
+  const itemsRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const container = itemsRef.current;
+
+    if (!container) return;
+
+    const items = container.querySelectorAll("[data-backpack-item]");
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        items,
+        {
+          autoAlpha: 0,
+          y: 50,
+          scale: 0,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.3,
+          ease: "power3.out",
+          clearProps: "transform",
+        },
+      );
+    }, container);
+
+    return () => context.revert();
+  }, []);
 
   return (
     <div className="absolute inset-0 z-[350] flex items-center justify-center pointer-events-none">
       {/* Background */}
+      
       <div
         className={`
           absolute inset-0
-          backdrop-blur-[2px]
           ${isNight ? "bg-black/10" : "bg-white/10"}
         `}
       />
 
+       <button
+        type="button"
+        onClick={onClose}
+        aria-label="Return to scene"
+        className={`
+          pointer-events-auto
+          absolute top-5 right-5 z-20
+          flex items-center gap-2
+          rounded-sm px-4 py-2
+          font-quicksand text-xs
+          transition-all duration-300
+          hover:-translate-x-1
+         bg-black/20 text-white hover:bg-white/20
+        
+        `}
+      >
+        <House size={15} />
+      </button>
+
       {/* Items */}
       <div
+        ref={itemsRef}
         className="
           relative z-10
           flex flex-col items-center justify-center
@@ -26,26 +80,24 @@ function Backpack({ theme = "night", onSelectSection }) {
           pointer-events-auto
         "
       >
-        {backpackItems.map((item, index) => (
+        {backpackItems.map((item) => (
           <button
             key={item.id}
+            data-backpack-item
             type="button"
             onClick={() => onSelectSection(item.id)}
             aria-label={`Open ${item.label}`}
             className="
-              group
-              flex flex-row items-center gap-4
-              sm:flex-col sm:gap-3
-              cursor-pointer
-              transition-all duration-300
-              hover:scale-105
-              active:scale-95
-              focus-visible:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-orange-400
-              rounded-lg
+            invisible
+            group
+            flex flex-row items-center gap-4
+            sm:flex-col sm:gap-3
+            cursor-pointer
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-orange-400
+            rounded-lg
             "
-            style={{ transitionDelay: `${index * 50}ms` }}
           >
             {/* Image */}
             <div
@@ -59,30 +111,35 @@ function Backpack({ theme = "night", onSelectSection }) {
                 group-hover:-translate-y-2
               "
             >
-              {/* Glow */}
+              {/* Theme Glow */}
               <div
-                className="
+                className={`
                   absolute inset-[15%]
-                  rounded-full
-                  bg-orange-400/0
-                  blur-2xl
-                  transition-all duration-300
-                  group-hover:bg-orange-400/25
-                "
+                  rounded-full blur-2xl
+                  transition-all duration-500
+                  ${
+                    isNight
+                      ? "bg-orange-400/10 group-hover:bg-orange-400/35"
+                      : "bg-orange-500/10 group-hover:bg-orange-500/30"
+                  }
+                `}
               />
 
               <img
                 src={item.image}
                 alt={item.label}
                 draggable="false"
-                className="
+                className={`
                   relative z-10
                   h-full w-full
                   object-contain
-                  drop-shadow-[0_12px_15px_rgba(0,0,0,0.45)]
-                  transition-all duration-300
-                  group-hover:drop-shadow-[0_18px_25px_rgba(249,115,22,0.35)]
-                "
+                  transition-all duration-500
+                  ${
+                    isNight
+                      ? "drop-shadow-[0_12px_15px_rgba(0,0,0,0.55)] group-hover:drop-shadow-[0_18px_25px_rgba(249,115,22,0.45)]"
+                      : "drop-shadow-[0_12px_15px_rgba(0,0,0,0.25)] group-hover:drop-shadow-[0_18px_25px_rgba(234,88,12,0.35)]"
+                  }
+                `}
               />
             </div>
 
@@ -90,15 +147,10 @@ function Backpack({ theme = "night", onSelectSection }) {
             <div className="flex flex-col items-start sm:items-center">
               <span
                 className={`
-                  font-quicksand
-                  text-sm font-semibold
+                  font-quicksand text-sm font-semibold
                   sm:text-base
                   transition-colors duration-300
-                  ${
-                    isNight
-                      ? "text-white/75 group-hover:text-orange-300"
-                      : "text-black/75 group-hover:text-orange-600"
-                  }
+                  text-white
                 `}
               >
                 {item.label}
@@ -106,13 +158,9 @@ function Backpack({ theme = "night", onSelectSection }) {
 
               <span
                 className={`
-                  mt-1 text-[10px]
-                  sm:text-xs
-                  ${
-                    isNight
-                      ? "text-white/40"
-                      : "text-black/40"
-                  }
+                  mt-1 text-[10px] sm:text-xs
+                  transition-colors duration-300
+                  text-white/65
                 `}
               >
                 {item.description}
@@ -122,6 +170,7 @@ function Backpack({ theme = "night", onSelectSection }) {
         ))}
       </div>
     </div>
+   
   );
 }
 

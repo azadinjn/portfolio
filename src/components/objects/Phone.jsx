@@ -1,4 +1,5 @@
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { House } from "lucide-react";
 
 import gsap from "gsap";
 
@@ -20,7 +21,7 @@ function getCurrentTime() {
   });
 }
 
-function Phone({ onSelectSection, theme = "night" }) {
+function Phone({ onSelectSection, theme = "night" ,onClose,}) {
   const phoneRef = useRef(null);
   const [time, setTime] = useState(getCurrentTime);
 
@@ -107,6 +108,27 @@ function Phone({ onSelectSection, theme = "night" }) {
   ];
 
   return (
+    <>
+        <button
+        type="button"
+        onClick={onClose}
+        aria-label="Return to scene"
+        className={`
+          pointer-events-auto
+          absolute top-5 right-5 z-20
+          flex items-center gap-2
+          rounded-sm px-4 py-2
+          font-quicksand text-xs
+          transition-all duration-300
+          hover:-translate-x-1
+         bg-black/20 text-white hover:bg-white/20
+        
+        `}
+      >
+        <House size={15} />
+      </button>
+    
+
     <div
       ref={phoneRef}
       className="
@@ -120,6 +142,8 @@ function Phone({ onSelectSection, theme = "night" }) {
     [perspective:1200px]
   "
     >
+   
+
       {/* Ambient Light */}
       <div
         className={`
@@ -136,7 +160,6 @@ function Phone({ onSelectSection, theme = "night" }) {
       relative z-10 h-full w-full
       rounded-[11cqw] p-[2.2cqw]
       transition-all duration-700
-      [transform:rotateX(5deg)_rotateY(-4deg)_rotateZ(-1deg)]
       ${
         !isNight
           ? `
@@ -298,6 +321,7 @@ function Phone({ onSelectSection, theme = "night" }) {
         />
       </div>
     </div>
+    </>
   );
 }
 

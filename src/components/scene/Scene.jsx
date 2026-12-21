@@ -149,13 +149,15 @@ function Scene({
           <Phone
             theme={theme}
             onSelectSection={onSelectSection}
+            onClose={onClose}
           />
         )}
 
-        {activeObject === "backpack" && (
+        {activeObject === "backpack" &&  (
           <Backpack
             theme={theme}
             onSelectSection={onSelectSection}
+            onClose={onClose}
           />
         )}
 
@@ -177,6 +179,7 @@ function Scene({
       <PortfolioPanel
         theme={theme}
         activeSection={activeSection}
+        activeObject={activeObject}
         onBack={onBack}
         onClose={onClose}
       />
