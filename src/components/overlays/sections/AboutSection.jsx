@@ -1,30 +1,62 @@
-import { MapPin } from "lucide-react";
+
+import { MapPin, Code2, Target } from "lucide-react";
 
 import aboutConfig from "../../../config/portfolio/about";
 
 function AboutSection({ theme }) {
-  const { category, title, description, profile, introduction, objective } =
-    aboutConfig;
+  const {
+    category,
+    title,
+    description,
+    profile,
+    introduction,
+    objective,
+  } = aboutConfig;
 
   const isNight = theme === "night";
 
-  const colors = {
+  const styles = {
     heading: isNight ? "text-white" : "text-[#171717]",
-    body: isNight ? "text-white/65" : "text-black/60",
+    body: isNight ? "text-white/60" : "text-black/60",
     muted: isNight ? "text-white/40" : "text-black/45",
     accent: isNight ? "text-orange-300" : "text-orange-700",
-    divider: isNight ? "border-white/[0.09]" : "border-black/[0.09]",
+
+    card: isNight
+      ? "border-white/[0.08] bg-white/[0.025]"
+      : "border-black/[0.07] bg-black/[0.015]",
+
+    icon: isNight
+      ? "bg-orange-300/10 text-orange-300"
+      : "bg-orange-700/10 text-orange-700",
+
+    divider: isNight
+      ? "border-white/[0.08]"
+      : "border-black/[0.08]",
   };
 
+  const contentBlocks = [
+    {
+      title: introduction.title,
+      description: introduction.description,
+      icon: Code2,
+    },
+    {
+      title: objective.title,
+      description: objective.description,
+      icon: Target,
+    },
+  ];
+
   return (
-    <section className="mx-auto w-full max-w-3xl">
-      {/* Heading */}
+    <section className="mx-auto w-full max-w-4xl">
+      {/* Introduction */}
       <div>
         <p
           className={`
-            mb-2.5 text-[9px] font-quicksand font-medium tracking-[0.22em]
-            sm:mb-3 sm:text-xs sm:tracking-[0.25em]
-            ${colors.accent}
+            mb-2.5 font-quicksand text-[9px] font-semibold
+            tracking-[0.22em] sm:mb-3 sm:text-xs
+            sm:tracking-[0.25em]
+            ${styles.accent}
           `}
         >
           {category}
@@ -32,9 +64,9 @@ function AboutSection({ theme }) {
 
         <h2
           className={`
-            text-2xl font-quicksand font-medium tracking-tight
-            sm:text-4xl
-            ${colors.heading}
+            font-quicksand text-2xl font-semibold
+            tracking-tight sm:text-4xl
+            ${styles.heading}
           `}
         >
           {title}
@@ -42,10 +74,10 @@ function AboutSection({ theme }) {
 
         <p
           className={`
-            mt-3 max-w-xl
-            text-[11px] leading-6
-            sm:mt-4 sm:text-sm font-quicksand font-medium sm:leading-7
-            ${colors.body}
+            mt-3 max-w-2xl font-quicksand
+            text-[11px] font-medium leading-6
+            sm:mt-4 sm:text-sm sm:leading-7
+            ${styles.body}
           `}
         >
           {description}
@@ -53,92 +85,102 @@ function AboutSection({ theme }) {
       </div>
 
       {/* Profile */}
-      <div className="mt-7 sm:mt-10">
-        <h3
-          className={`
-            text-xl font-quicksand font-medium tracking-tight
-            sm:text-2xl
-            ${colors.heading}
-          `}
-        >
-          {profile.name}
-        </h3>
+      <div
+        className={`
+          mt-7 flex flex-col gap-4 border-y py-5
+          sm:mt-9 sm:flex-row sm:items-center
+          sm:justify-between sm:py-6
+          ${styles.divider}
+        `}
+      >
+        <div>
+          <h3
+            className={`
+              font-quicksand text-xl font-semibold
+              tracking-tight sm:text-2xl
+              ${styles.heading}
+            `}
+          >
+            {profile.name}
+          </h3>
 
-        <p
-          className={`
-            mt-1.5 text-xs font-quicksand font-medium font-medium
-            sm:text-sm
-            ${colors.accent}
-          `}
-        >
-          {profile.role}
-        </p>
+          <p
+            className={`
+              mt-1.5 font-quicksand text-xs font-medium
+              sm:text-sm ${styles.accent}
+            `}
+          >
+            {profile.role}
+          </p>
+        </div>
 
         <div
           className={`
-            mt-3 flex items-center gap-2
-            text-[10px] font-quicksand font-medium sm:text-xs
-            ${colors.muted}
+            flex items-center gap-2 font-quicksand
+            text-[10px] font-medium sm:text-xs
+            ${styles.muted}
           `}
         >
-          <MapPin size={13} className="shrink-0" />
-          <span className="font-quicksand font-medium">{profile.location}</span>
+          <MapPin size={14} className="shrink-0" />
+          <span>{profile.location}</span>
         </div>
       </div>
 
-      {/* About Details */}
-      <div className="mt-7 sm:mt-9">
-        {/* Introduction */}
-        <article className={`border-t pt-5 sm:pt-6 ${colors.divider}`}>
-          <h3
-            className={`
-              text-sm font-quicksand font-medium
-              sm:text-lg
-              ${colors.heading}
-            `}
-          >
-            {introduction.title}
-          </h3>
+      {/* Professional Information */}
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-5">
+        {contentBlocks.map((block, index) => {
+          const Icon = block.icon;
 
-          <p
-            className={`
-              mt-2.5 text-[11px] font-quicksand font-medium leading-6
-              sm:mt-3 sm:text-sm  sm:leading-8
-              ${colors.body}
-            `}
-          >
-            {introduction.description}
-          </p>
-        </article>
+          return (
+            <article
+              key={block.title}
+              className={`
+                rounded-sm border p-4
+                sm:p-5 lg:p-6
+                ${styles.card}
+              `}
+            >
+              <div className="flex items-center justify-between">
+                <div
+                  className={`
+                    flex h-9 w-9 items-center justify-center
+                    rounded-sm ${styles.icon}
+                  `}
+                >
+                  <Icon size={17} />
+                </div>
 
-        {/* Objective */}
-        <article
-          className={`
-            mt-5 border-t pt-5
-            sm:mt-7 sm:pt-6
-            ${colors.divider}
-          `}
-        >
-          <h3
-            className={`
-              text-sm font-quicksand font-medium
-              sm:text-lg
-              ${colors.heading}
-            `}
-          >
-            {objective.title}
-          </h3>
+                <span
+                  className={`
+                    font-quicksand text-[10px] font-semibold
+                    tracking-widest ${styles.muted}
+                  `}
+                >
+                  0{index + 1}
+                </span>
+              </div>
 
-          <p
-            className={`
-              mt-2.5 text-[11px] font-quicksand font-medium leading-6
-              sm:mt-3 sm:text-sm sm:leading-8
-              ${colors.body}
-            `}
-          >
-            {objective.description}
-          </p>
-        </article>
+              <h3
+                className={`
+                  mt-5 font-quicksand text-sm font-semibold
+                  sm:text-base ${styles.heading}
+                `}
+              >
+                {block.title}
+              </h3>
+
+              <p
+                className={`
+                  mt-2.5 font-quicksand text-[11px]
+                  font-medium leading-6 sm:text-xs
+                  sm:leading-7 ${styles.body}
+                `}
+              >
+                {block.description}
+              </p>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

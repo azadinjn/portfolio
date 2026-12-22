@@ -3,14 +3,16 @@ import { ArrowLeft, X } from "lucide-react";
 
 import AboutSection from "./sections/AboutSection";
 import ContactSection from "./sections/ContactSection";
-import BackpackSection from "./sections/BackpackSection";
+import ProjectsSection from "./sections/ProjectsSection";
+import SkillsSection from "./sections/SkillsSection";
+import EducationSection from "./sections/EducationSection";
 
 const sectionComponents = {
   about: AboutSection,
   contact: ContactSection,
-  projects: BackpackSection,
-  education: BackpackSection,
-  skills: BackpackSection,
+  projects: ProjectsSection,
+  skills: SkillsSection,
+  education: EducationSection,
 };
 
 function PortfolioPanel({ theme, activeSection, activeObject, onBack, onClose }) {

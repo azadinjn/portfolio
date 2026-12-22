@@ -15,7 +15,7 @@ const contactConfig = {
     {
       label: "LinkedIn",
       username: "Azeddine Jannane",
-      href: "YOUR_LINKEDIN_URL",
+      href: "https://www.linkedin.com/in/azeddine-jannane-a709243a0/",
     },
     {
       label: "GitHub",
