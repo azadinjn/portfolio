@@ -4,7 +4,7 @@ const aboutConfig = {
   title: "About Me",
 
   description:
-    "I'm a Web Full Stack Development student passionate about creating modern and user-friendly web experiences.",
+    "A junior web developer focused on building modern, functional, and user-friendly web applications.",
 
   profile: {
     name: "Azeddine Jannane",
@@ -13,15 +13,15 @@ const aboutConfig = {
   },
 
   introduction: {
-    title: "Who I Am",
+    title: "Professional Profile",
     description:
-      "I'm currently studying Web Full Stack Development at CMC. I enjoy building web applications, exploring new technologies, and improving my development skills.",
+      "I'm interested in developing web applications that combine clean design with practical functionality. I enjoy working on both frontend and backend development, turning ideas into responsive and useful digital experiences.",
   },
 
   objective: {
-    title: "What I'm Looking For",
+    title: "Career Objective",
     description:
-      "I'm looking for an opportunity to apply my knowledge in a real development environment, gain practical experience, and grow as a developer.",
+      "I'm looking for a web development internship where I can apply my technical knowledge, contribute to real projects, collaborate with a development team, and continue growing as a developer.",
   },
 };
 

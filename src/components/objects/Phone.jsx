@@ -95,7 +95,7 @@ function Phone({ onSelectSection, theme = "night" ,onClose,}) {
       icon: Globe,
       color: "bg-[#0A66C2]",
       type: "external",
-      url: "https://www.linkedin.com/",
+      url: "https://www.linkedin.com/in/azeddine-jannane-a709243a0/",
     },
     {
       id: "github",
@@ -249,7 +249,7 @@ function Phone({ onSelectSection, theme = "night" ,onClose,}) {
                 <>
                   <span
                     className={`
-                  flex h-[15cqw] w-[15cqw] items-center justify-center
+                  flex h-[17cqw] w-[17cqw] items-center justify-center
                   rounded-[4cqw] text-white
                   shadow-lg shadow-black/15
                   transition-transform duration-200
@@ -261,7 +261,7 @@ function Phone({ onSelectSection, theme = "night" ,onClose,}) {
                     <Icon className="h-[7.2cqw] w-[7.2cqw]" strokeWidth={1.8} />
                   </span>
 
-                  <span className="text-[3.3cqw] font-medium text-[#253344]">
+                  <span className="text-[4cqw] font-quicksand text-black">
                     {item.label}
                   </span>
                 </>
