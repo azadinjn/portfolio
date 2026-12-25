@@ -3,7 +3,7 @@
 ### Junior Web Developer | Building Modern Web Experiences
 
 <p align="center">
-  <a href="YOUR_PORTFOLIO_URL">
+  <a href="[YOUR_PORTFOLIO_URL](https://azeddine-jannane-portfolio.vercel.app/)">
     <img src="https://img.shields.io/badge/VIEW_MY_PORTFOLIO-FF6B35?style=for-the-badge&logo=vercel&logoColor=white" alt="View Portfolio" />
   </a>
 </p>
