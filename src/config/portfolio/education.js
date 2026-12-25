@@ -9,7 +9,7 @@ const educationConfig = {
     {
       id: "cmc",
       period: "2025 — 2027",
-      institution: "Cité des Métiers et des Compétences (CMC)",
+      institution: "Cité des Métiers et des Compétences (CMC - OFPPT)",
       location: "Morocco",
       qualification: "Web Full Stack Development",
       description:

@@ -41,7 +41,7 @@ function Backpack({ theme = "night", onSelectSection, onClose }) {
   return (
     <div className="absolute inset-0 z-[350] flex items-center justify-center pointer-events-none">
       {/* Background */}
-      
+
       <div
         className={`
           absolute inset-0
@@ -49,7 +49,7 @@ function Backpack({ theme = "night", onSelectSection, onClose }) {
         `}
       />
 
-       <button
+      <button
         type="button"
         onClick={onClose}
         aria-label="Return to scene"
@@ -128,18 +128,20 @@ function Backpack({ theme = "night", onSelectSection, onClose }) {
               <img
                 src={item.image}
                 alt={item.label}
+                loading="eager"
+                decoding="async"
                 draggable="false"
                 className={`
-                  relative z-10
-                  h-full w-full
-                  object-contain
-                  transition-all duration-500
-                  ${
-                    isNight
-                      ? "drop-shadow-[0_12px_15px_rgba(0,0,0,0.55)] group-hover:drop-shadow-[0_18px_25px_rgba(249,115,22,0.45)]"
-                      : "drop-shadow-[0_12px_15px_rgba(0,0,0,0.25)] group-hover:drop-shadow-[0_18px_25px_rgba(234,88,12,0.35)]"
-                  }
-                `}
+    relative z-10
+    h-full w-full
+    object-contain
+    transition-all duration-500
+    ${
+      isNight
+        ? "drop-shadow-[0_12px_15px_rgba(0,0,0,0.55)] group-hover:drop-shadow-[0_18px_25px_rgba(249,115,22,0.45)]"
+        : "drop-shadow-[0_12px_15px_rgba(0,0,0,0.25)] group-hover:drop-shadow-[0_18px_25px_rgba(234,88,12,0.35)]"
+    }
+  `}
               />
             </div>
 
@@ -170,7 +172,6 @@ function Backpack({ theme = "night", onSelectSection, onClose }) {
         ))}
       </div>
     </div>
-   
   );
 }
 

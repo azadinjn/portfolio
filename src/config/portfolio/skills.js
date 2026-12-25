@@ -11,11 +11,11 @@ const skillsConfig = {
       title: "Frontend Development",
       description: "Building user interfaces and responsive web experiences.",
       skills: [
-        { name: "HTML", level: "Good knowledge" },
-        { name: "CSS", level: "Good knowledge" },
-        { name: "JavaScript", level: "Good knowledge" },
-        { name: "React", level: "Basic knowledge" },
-        { name: "Tailwind CSS", level: "Currently learning" },
+        { name: "HTML" },
+        { name: "CSS" },
+        { name: "JavaScript" },
+        { name: "React" },
+        { name: "Tailwind CSS" },
       ],
     },
 
@@ -24,8 +24,8 @@ const skillsConfig = {
       title: "Backend Development",
       description: "Working with server-side development and APIs.",
       skills: [
-        { name: "PHP", level: "Basic knowledge" },
-        { name: "REST APIs", level: "Currently learning" },
+        { name: "PHP" },
+        { name: "REST APIs" },
       ],
     },
 
@@ -34,7 +34,7 @@ const skillsConfig = {
       title: "Database",
       description: "Working with relational databases.",
       skills: [
-        { name: "MySQL", level: "Basic knowledge" },
+        { name: "MySQL" },
       ],
     },
 
@@ -43,13 +43,13 @@ const skillsConfig = {
       title: "Tools & Workflow",
       description: "Tools and practices used during development.",
       skills: [
-        { name: "Git & GitHub", level: "Practicing" },
-        { name: "GSAP", level: "Practicing" },
-        { name: "Vite", level: "Currently learning" },
-        { name: "npm", level: "Currently learning" },
-        { name: "Postman", level: "Currently learning" },
-        { name: "Jira", level: "Currently learning" },
-        { name: "Agile & Scrum", level: "Currently learning" },
+        { name: "Git & GitHub" },
+        { name: "GSAP" },
+        { name: "Vite" },
+        { name: "npm" },
+        { name: "Postman" },
+        { name: "Jira" },
+        { name: "Agile & Scrum" },
       ],
     },
   ],

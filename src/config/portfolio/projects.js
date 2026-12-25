@@ -20,7 +20,7 @@ const projectsConfig = {
         "PHP",
         "MySQL",
       ],
-      image: "/projects/syf.png",
+      image: "/projects/syf.webp",
       links: [
         {
           label: "Live Demo",
@@ -42,7 +42,7 @@ const projectsConfig = {
         "GSAP",
         
       ],
-      image: "/projects/bunza.png",
+      image: "/projects/bunza.webp",
       links: [
         {
           label: "Live Demo",
@@ -64,7 +64,7 @@ const projectsConfig = {
         "Rest API",
         "Postman"
       ],
-      image: "/projects/todayWeather.png",
+      image: "/projects/todayWeather.webp",
       links: [
         {
           label: "Live Demo",

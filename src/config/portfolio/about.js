@@ -1,10 +1,9 @@
-
 const aboutConfig = {
   category: "GET TO KNOW ME",
   title: "About Me",
 
   description:
-    "A junior web developer focused on building modern, functional, and user-friendly web applications.",
+    "A motivated junior developer passionate about technology, problem-solving, and building meaningful digital experiences.",
 
   profile: {
     name: "Azeddine Jannane",
@@ -13,15 +12,15 @@ const aboutConfig = {
   },
 
   introduction: {
-    title: "Professional Profile",
+    title: "Who I Am",
     description:
-      "I'm interested in developing web applications that combine clean design with practical functionality. I enjoy working on both frontend and backend development, turning ideas into responsive and useful digital experiences.",
+      "I'm Azeddine, a junior web developer with a strong interest in technology and software development. I enjoy learning how digital products are built, exploring new ideas, and turning concepts into real projects. I'm curious, self-motivated, and always looking for opportunities to improve and grow.",
   },
 
   objective: {
-    title: "Career Objective",
+    title: "My Career Goal",
     description:
-      "I'm looking for a web development internship where I can apply my technical knowledge, contribute to real projects, collaborate with a development team, and continue growing as a developer.",
+      "My goal is to grow as a professional web developer by gaining practical experience, working with a development team, and contributing to real-world projects. I'm currently seeking an internship where I can learn from experienced developers and take my first steps into the professional environment.",
   },
 };
 

@@ -142,14 +142,6 @@ function SkillsSection({ theme }) {
                       {skill.name}
                     </span>
 
-                    <span
-                      className={`
-                        font-quicksand text-[9px]
-                        font-medium ${styles.status}
-                      `}
-                    >
-                      {skill.level}
-                    </span>
                   </div>
                 ))}
               </div>

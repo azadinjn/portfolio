@@ -66,6 +66,7 @@ function App() {
       <button
         onClick={toggleTheme}
         disabled={isTransitioning}
+         aria-label="Switch scene"
         className="
           absolute left-5 top-5 z-50
           flex items-center
