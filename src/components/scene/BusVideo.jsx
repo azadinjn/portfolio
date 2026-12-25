@@ -1,35 +1,40 @@
+
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+
+const VIDEO_SOURCES = {
+  day: "/videos/bus-day.mp4",
+  night: "/videos/bus-night.mp4",
+};
 
 function BusVideo({ src, onTransitionChange }) {
   const dayVideo = useRef(null);
   const nightVideo = useRef(null);
 
-  const currentTheme = useRef(src.includes("day") ? "day" : "night");
-
+  const initialTheme = src.includes("day") ? "day" : "night";
+  const currentTheme = useRef(initialTheme);
   const callbackRef = useRef(onTransitionChange);
 
   useEffect(() => {
     callbackRef.current = onTransitionChange;
   }, [onTransitionChange]);
 
-  // Initial video setup
+  // Initial video setup: load and play only the active video.
   useEffect(() => {
     const activeVideo =
-      currentTheme.current === "day" ? dayVideo.current : nightVideo.current;
+      currentTheme.current === "day"
+        ? dayVideo.current
+        : nightVideo.current;
 
-    const inactiveVideo =
-      currentTheme.current === "day" ? nightVideo.current : dayVideo.current;
-
-    if (!activeVideo || !inactiveVideo) return;
+    if (!activeVideo) return;
 
     gsap.set(activeVideo, { opacity: 1 });
-    gsap.set(inactiveVideo, { opacity: 0 });
-
-    activeVideo.play().catch(console.error);
+    activeVideo.play().catch((error) => {
+      console.error("Initial video playback error:", error);
+    });
   }, []);
 
-  // Handle theme transition
+  // Handle theme transition.
   useEffect(() => {
     const nextTheme = src.includes("day") ? "day" : "night";
 
@@ -54,7 +59,10 @@ function BusVideo({ src, onTransitionChange }) {
       started = true;
 
       try {
-        if (Number.isFinite(nextVideo.duration) && nextVideo.duration > 0) {
+        if (
+          Number.isFinite(nextVideo.duration) &&
+          nextVideo.duration > 0
+        ) {
           nextVideo.currentTime = Math.min(
             currentVideo.currentTime || 0,
             nextVideo.duration - 0.1,
@@ -109,7 +117,7 @@ function BusVideo({ src, onTransitionChange }) {
     const handleError = () => {
       if (cancelled) return;
 
-      console.error("Unable to load the next video:", nextVideo.src);
+      console.error("Unable to load the next video:", VIDEO_SOURCES[nextTheme]);
       callbackRef.current?.(false);
     };
 
@@ -118,6 +126,12 @@ function BusVideo({ src, onTransitionChange }) {
     } else {
       nextVideo.addEventListener("canplay", handleReady);
       nextVideo.addEventListener("error", handleError);
+
+      // Load the inactive video only when the user requests it.
+      if (!nextVideo.getAttribute("src")) {
+        nextVideo.src = VIDEO_SOURCES[nextTheme];
+        nextVideo.load();
+      }
     }
 
     return () => {
@@ -133,26 +147,24 @@ function BusVideo({ src, onTransitionChange }) {
     <div className="absolute inset-0 overflow-hidden bg-black">
       <video
         ref={dayVideo}
-        src="/videos/bus-day.mp4"
-        className="absolute inset-0 h-full w-full object-cover
-      max-[640px]:object-[55%_center]"
+        src={initialTheme === "day" ? VIDEO_SOURCES.day : undefined}
+        className="absolute inset-0 h-full w-full object-cover max-[640px]:object-[55%_center]"
         style={{ opacity: 0 }}
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
       />
 
       <video
         ref={nightVideo}
-        src="/videos/bus-night.mp4"
-        className="absolute inset-0 h-full w-full object-cover
-      max-[640px]:object-[55%_center]"
-      style={{ opacity: 0 }}
+        src={initialTheme === "night" ? VIDEO_SOURCES.night : undefined}
+        className="absolute inset-0 h-full w-full object-cover max-[640px]:object-[55%_center]"
+        style={{ opacity: 0 }}
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
       />
     </div>
   );

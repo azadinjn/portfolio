@@ -3,7 +3,7 @@ const backpackItems = [
   {
     id: "projects",
     label: "Projects",
-    image: "/backpack/projects.png",
+    image: "/backpack/projects.webp",
     description: "Explore my projects",
   },
   {
